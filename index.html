@@ -812,6 +812,43 @@
       display: block;
     }
 
+
+    .video-album {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.5rem;
+    }
+    .video-album::-webkit-scrollbar { height: 7px; }
+    .video-album::-webkit-scrollbar-track { background: #e8ede3; border-radius: 999px; }
+    .video-album::-webkit-scrollbar-thumb { background: var(--green); border-radius: 999px; }
+    .video-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .video-slide .yt-facade {
+      width: 100%;
+      max-width: 320px;
+    }
+
+
+    a.service-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+    a.service-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.12);
+    }
+
   </style>
 </head>
 <body>
@@ -835,7 +872,7 @@
       <div class="album-header">
         <div>
           <h2 style="color: var(--green-dark); font-size: 1.25rem; margin: 0;">Job Photo Album</h2>
-          <p style="font-size: 0.85rem; color: #555; margin: 0.15rem 0 0;">Swipe or scroll left &amp; right through 21 Gulf Coast jobs</p>
+          <p style="font-size: 0.85rem; color: #555; margin: 0.15rem 0 0;">Swipe or scroll left &amp; right through 39 Gulf Coast jobs</p>
         </div>
         <div class="album-controls">
           <button type="button" class="album-btn" id="album-prev" aria-label="Scroll album left">&#8249;</button>
@@ -864,6 +901,24 @@
         <div class="album-item"><img src="TreePics19.webp" alt="Clean finished yard after tree removal" width="600" height="820" loading="lazy" decoding="async"></div>
         <div class="album-item"><img src="TreePics20.webp" alt="Mississippi Gulf Coast tree care project" width="600" height="894" loading="lazy" decoding="async"></div>
         <div class="album-item"><img src="TreePics21.webp" alt="Completed tree removal and cleanup" width="600" height="1333" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics22.webp" alt="Bucket truck and crew safely dismantling a large oak trunk on the Mississippi Gulf Coast" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics23.webp" alt="Aerial bucket truck clearing fallen tree limbs off a residential roof" width="600" height="588" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics24.webp" alt="Track loader loading heavy oak trunk logs into dump trailer after removal" width="600" height="600" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics25.webp" alt="Bucket truck reaching tall pine tree beside residential home on the Gulf Coast" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics26.webp" alt="Tree removal crew and loader clearing debris near residential driveway" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics27.webp" alt="Rigging and limbing crew working safely near backyard fence" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics28.webp" alt="Climber in tall backyard tree next to deck and sun porch" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics29.webp" alt="Arborist rigging and topping a large tree trunk close to roofline" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics30.webp" alt="Aerial bucket truck working in upper canopy of tall residential tree" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics31.webp" alt="Large multi-stem oak tree overhanging residential roof before removal" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics32.webp" alt="Tight space between two brick homes requiring precision sectional removal" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics33.webp" alt="Bucket truck operator cutting heavy trunk sections between two homes" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics34.webp" alt="John's B.M.B Tree Service crew with bucket truck and track loader" width="450" height="900" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics35.webp" alt="Tight quarters oak tree between two brick homes before removal" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics36.webp" alt="Bucket truck crew sectioning heavy trunk between two houses" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics37.webp" alt="Climber rigged at top of trunk close to chimney and roof" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics38.webp" alt="Multi-stem oak tree overhanging residential roof before sectional takedown" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics39.webp" alt="Climber rigging high limbs above backyard deck and home" width="600" height="800" loading="lazy" decoding="async"></div>
       </div>
     </div>
 
@@ -916,51 +971,77 @@
 
     <div class="card">
       <h2 style="text-align: center; color: var(--green-dark); margin-bottom: 0.25rem;">Our Services</h2>
-      <p style="text-align: center; margin-bottom: 0.5rem; color: #555;">Professional, insured, and veteran-operated care</p>
+      <p style="text-align: center; margin-bottom: 0.5rem; color: #555;">Tap any service below for full details &amp; free quotes</p>
       <div class="services-grid">
-        <div class="service-item">
+        <a href="tree-removal.html" class="service-item">
           <h3>🌳 Tree Removal</h3>
           <p>Safe, complete removal of hazardous or unwanted trees of any size.</p>
-        </div>
-        <div class="service-item">
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Tree Removal →</span>
+        </a>
+        <a href="tree-trimming.html" class="service-item">
           <h3>✂️ Trimming &amp; Pruning</h3>
           <p>Precision cuts that improve tree health, shape, and safety.</p>
-        </div>
-        <div class="service-item">
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Tree Trimming →</span>
+        </a>
+        <a href="storm-cleanup.html" class="service-item">
           <h3>⛈️ Storm Damage Cleanup</h3>
           <p>Rapid response after storms — debris removal and emergency work.</p>
-        </div>
-        <div class="service-item">
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Storm Cleanup →</span>
+        </a>
+        <a href="stump-grinding.html" class="service-item">
+          <h3>🪵 Stump Grinding</h3>
+          <p>Clean below-grade stump and surface root grinding so you can reclaim your yard.</p>
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Stump Grinding →</span>
+        </a>
+        <a href="land-clearing.html" class="service-item">
+          <h3>🚜 Land &amp; Lot Clearing</h3>
+          <p>Brush, pine, and undergrowth clearing for homesites, fences, and driveways.</p>
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Land Clearing →</span>
+        </a>
+        <a href="health-evaluations.html" class="service-item">
           <h3>🩺 Free Health Evaluations</h3>
           <p>On-site assessment of tree health, risk, and recommended care.</p>
-        </div>
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Health Evaluations →</span>
+        </a>
       </div>
     </div>
 
 
-    <div class="card" id="job-videos">
-      <h2 style="text-align: center; color: var(--green-dark); margin-bottom: 0.25rem;">Watch Us Work</h2>
-      <p style="text-align: center; margin-bottom: 0.75rem; color: #555;">Real tree removal and rigging jobs across the Mississippi Gulf Coast</p>
-      <div class="video-grid">
-        <div class="video-card">
+
+
+
+
+    <div class="album-card" id="job-videos">
+      <div class="album-header">
+        <div>
+          <h2 style="color: var(--green-dark); font-size: 1.25rem; margin: 0;">Watch Us Work</h2>
+          <p style="font-size: 0.85rem; color: #555; margin: 0.15rem 0 0;">Swipe or scroll left &amp; right to watch 4 Gulf Coast jobs</p>
+        </div>
+        <div class="album-controls">
+          <button type="button" class="album-btn" id="vid-prev" aria-label="Previous video">&#8249;</button>
+          <button type="button" class="album-btn" id="vid-next" aria-label="Next video">&#8250;</button>
+        </div>
+      </div>
+      <div class="video-album" id="video-album" aria-label="Swipeable video gallery of tree work">
+        <div class="video-slide">
           <button type="button" class="yt-facade" data-yt="9NJiC_YtzJM" aria-label="Play video 1: Tree removal in Biloxi and Gulfport">
             <img src="https://i.ytimg.com/vi/9NJiC_YtzJM/hqdefault.jpg" alt="John's B.M.B Tree Service project video 1" loading="lazy" width="480" height="360">
             <span class="yt-play-btn" aria-hidden="true"></span>
           </button>
         </div>
-        <div class="video-card">
+        <div class="video-slide">
           <button type="button" class="yt-facade" data-yt="WfAkoEFqRjI" aria-label="Play video 2: Tree removal and rigging">
             <img src="https://i.ytimg.com/vi/WfAkoEFqRjI/hqdefault.jpg" alt="John's B.M.B Tree Service project video 2" loading="lazy" width="480" height="360">
             <span class="yt-play-btn" aria-hidden="true"></span>
           </button>
         </div>
-        <div class="video-card">
+        <div class="video-slide">
           <button type="button" class="yt-facade" data-yt="kNiCRcPLgr4" aria-label="Play video 3: Heavy tree work on the Gulf Coast">
             <img src="https://i.ytimg.com/vi/kNiCRcPLgr4/hqdefault.jpg" alt="John's B.M.B Tree Service project video 3" loading="lazy" width="480" height="360">
             <span class="yt-play-btn" aria-hidden="true"></span>
           </button>
         </div>
-        <div class="video-card">
+        <div class="video-slide">
           <button type="button" class="yt-facade" data-yt="msk-yF0p1G8" aria-label="Play video 4: Safe tree removal and cleanup">
             <img src="https://i.ytimg.com/vi/msk-yF0p1G8/hqdefault.jpg" alt="John's B.M.B Tree Service project video 4" loading="lazy" width="480" height="360">
             <span class="yt-play-btn" aria-hidden="true"></span>
@@ -968,6 +1049,7 @@
         </div>
       </div>
     </div>
+
 
     <!-- ===== TREE CARE TIPS & BLOG ===== -->
     <div class="card" id="tips-blog">
@@ -979,7 +1061,6 @@
       <div class="services-grid">
 
         <div class="service-item" style="text-align: left;">
-          <img src="blog-hurricane-prep.webp" alt="Southern live oak and coastal pines in a Mississippi Gulf Coast yard before a storm" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🌀 Hurricane Season Tree Prep</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Reduce wind load, spot weak unions, and avoid the one mistake that ruins a tree before a storm.
@@ -988,7 +1069,6 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
-          <img src="blog-when-to-prune.webp" alt="Certified arborist pruning a mature southern live oak on the Mississippi Gulf Coast" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>✂️ When to Prune in Mississippi</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Month-by-month windows for oaks, pines, and ornamentals — and the oak wilt risk to avoid.
@@ -997,7 +1077,6 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
-          <img src="blog-hazard-signs.webp" alt="Leaning coastal pine tree with exposed roots near a Mississippi Gulf Coast brick home" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>⚠️ 5 Signs a Tree Is a Hazard</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Leaning trunks, included bark, mushrooms at the base — what each one means.
@@ -1006,7 +1085,6 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
-          <img src="blog-stump-grinding.webp" alt="Freshly ground tree stump with wood chips in a Mississippi Gulf Coast backyard" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🌳 Stump Grinding: What to Expect</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Grind depth, root decay, replanting, and why stump poison isn't a substitute.
@@ -1015,7 +1093,6 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
-          <img src="blog-health-eval.webp" alt="Arborist inspecting the root flare of a southern live oak on the Mississippi Gulf Coast" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🩺 Free Health Evaluation: What We Check</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Root flare, canopy, trunk defects, lean — what your no-cost report covers.
@@ -1024,7 +1101,6 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
-          <img src="blog-planting.webp" alt="Young southern magnolia sapling freshly planted in a Mississippi Gulf Coast yard" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🌲 Choosing the Right Tree to Plant</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Salt tolerance, wind resistance, and root behavior on the Coast.

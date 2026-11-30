@@ -250,6 +250,33 @@
     @media (max-width: 700px) {
       .custom-form { grid-template-columns: 1fr; }
     }
+
+    .removal-album {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 1rem;
+      padding-bottom: 0.5rem;
+    }
+    .removal-album-item {
+      flex: 0 0 80%;
+      max-width: 320px;
+      scroll-snap-align: center;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 3 / 4;
+    }
+    .removal-album-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
   </style>
 </head>
 <body>
@@ -307,6 +334,15 @@
           <h3>Free On-Site Health &amp; Risk Check</h3>
           <p>Not sure if a tree actually needs to come down? We inspect it on-site and tell you honestly whether trimming or removal makes more sense.</p>
         </div>
+      </div>
+    
+      <h3 style="color: var(--green-dark); margin-top: 1.25rem; font-size: 1.05rem;">Recent Tree Removal Jobs (Swipe to View)</h3>
+      <div class="removal-album" aria-label="Recent tree removal job photos">
+        <div class="removal-album-item"><img src="TreePics35.webp" alt="Tight quarters oak tree between two brick homes before removal" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="removal-album-item"><img src="TreePics36.webp" alt="Bucket truck crew sectioning heavy trunk between two houses" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="removal-album-item"><img src="TreePics37.webp" alt="Climber rigged at top of trunk close to chimney and roof" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="removal-album-item"><img src="TreePics38.webp" alt="Multi-stem oak tree overhanging residential roof before sectional takedown" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="removal-album-item"><img src="TreePics39.webp" alt="Climber rigging high limbs above backyard deck and home" width="600" height="800" loading="lazy" decoding="async"></div>
       </div>
     </div>
     <div class="card">
