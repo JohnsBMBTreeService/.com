@@ -56,76 +56,202 @@
     gtag('config', 'G-LJGDVFMMS9');
   </script>
 
-  <!-- LocalBusiness Schema -->
+  <!-- Structured Data: LocalBusiness + Services + Reviews + WebSite -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-    "name": "John's B.M.B Tree Service",
-    "alternateName": "Johns BMB Tree Service",
-    "image": "https://johnsbmbtreeservice.com/StickAxe420.png",
-    "logo": "https://johnsbmbtreeservice.com/StickAxe420.png",
-    "telephone": "+12282133019",
-    "url": "https://johnsbmbtreeservice.com/",
-    "description": "Combat veteran-owned professional tree removal, trimming, pruning, stump grinding, storm damage cleanup, and free tree health evaluations serving Biloxi, Gulfport, Ocean Springs and the Mississippi Gulf Coast.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Biloxi",
-      "addressRegion": "MS",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 30.3674,
-      "longitude": -89.0928
-    },
-    "hasMap": "https://maps.app.goo.gl/CYaVGzynm6Sop4fS8",
-    "priceRange": "$$",
-    "currenciesAccepted": "USD",
-    "paymentAccepted": "Cash, Check, Credit Card",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday", "Tuesday", "Wednesday", "Thursday",
-        "Friday", "Saturday", "Sunday"
-      ],
-      "opens": "07:00",
-      "closes": "19:00"
-    },
-    "areaServed": [
-      {"@type": "City", "name": "Biloxi"},
-      {"@type": "City", "name": "Gulfport"},
-      {"@type": "City", "name": "Ocean Springs"},
-      {"@type": "City", "name": "Pascagoula"},
-      {"@type": "City", "name": "Bay St. Louis"},
-      {"@type": "City", "name": "Long Beach"},
-      {"@type": "City", "name": "Pass Christian"},
-      {"@type": "City", "name": "D'Iberville"},
-      {"@type": "City", "name": "Gautier"},
-      {"@type": "City", "name": "Moss Point"},
-      {"@type": "City", "name": "Waveland"},
-      {"@type": "City", "name": "Diamondhead"},
-      {"@type": "City", "name": "Hattiesburg"},
-      {"@type": "AdministrativeArea", "name": "Harrison County"},
-      {"@type": "AdministrativeArea", "name": "Hancock County"},
-      {"@type": "AdministrativeArea", "name": "Jackson County"}
-    ],
-    "sameAs": [
-      "https://www.facebook.com/people/Johns-Tree-Service/61594230819675/"
-    ],
-    "founder": {
-      "@type": "Person",
-      "name": "John",
-      "jobTitle": "Owner / Arborist",
-      "description": "Combat Veteran"
-    },
-    "knowsAbout": [
-      "Tree Removal",
-      "Tree Trimming",
-      "Stump Grinding",
-      "Storm Damage Cleanup",
-      "Tree Health Evaluation",
-      "Emergency Tree Service"
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+        "@id": "https://johnsbmbtreeservice.com/#business",
+        "name": "John's B.M.B Tree Service",
+        "alternateName": ["Johns BMB Tree Service", "John's BMB Tree Service", "BMB Tree Service"],
+        "image": [
+          "https://johnsbmbtreeservice.com/StickAxe420.png",
+          "https://johnsbmbtreeservice.com/TreePics1.jpg",
+          "https://johnsbmbtreeservice.com/TreePics2.jpg",
+          "https://johnsbmbtreeservice.com/TreePics3.jpg"
+        ],
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://johnsbmbtreeservice.com/StickAxe420.png",
+          "width": 512,
+          "height": 512
+        },
+        "url": "https://johnsbmbtreeservice.com/",
+        "telephone": "+12282133019",
+        "email": "JohnsBMBTreeService@gmail.com",
+        "description": "Combat veteran-owned professional tree removal, trimming, pruning, stump grinding, storm damage cleanup, and free tree health evaluations serving Biloxi, Gulfport, Ocean Springs and the Mississippi Gulf Coast.",
+        "slogan": "Precision Arborist Care & Heavy Tree Removal – Mississippi Gulf Coast",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Biloxi",
+          "addressRegion": "MS",
+          "addressCountry": "US"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 30.3674,
+          "longitude": -89.0928
+        },
+        "hasMap": "https://maps.app.goo.gl/CYaVGzynm6Sop4fS8",
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "paymentAccepted": ["Cash", "Check", "Credit Card"],
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "07:00",
+          "closes": "19:00"
+        },
+        "areaServed": [
+          {"@type": "City", "name": "Biloxi", "containedInPlace": {"@type": "State", "name": "Mississippi"}},
+          {"@type": "City", "name": "Gulfport"},
+          {"@type": "City", "name": "Ocean Springs"},
+          {"@type": "City", "name": "Pascagoula"},
+          {"@type": "City", "name": "Bay St. Louis"},
+          {"@type": "City", "name": "Long Beach"},
+          {"@type": "City", "name": "Pass Christian"},
+          {"@type": "City", "name": "D'Iberville"},
+          {"@type": "City", "name": "Gautier"},
+          {"@type": "City", "name": "Moss Point"},
+          {"@type": "City", "name": "Waveland"},
+          {"@type": "City", "name": "Diamondhead"},
+          {"@type": "City", "name": "Kiln"},
+          {"@type": "City", "name": "Vancleave"},
+          {"@type": "City", "name": "Saucier"},
+          {"@type": "City", "name": "Hattiesburg"},
+          {"@type": "AdministrativeArea", "name": "Harrison County"},
+          {"@type": "AdministrativeArea", "name": "Hancock County"},
+          {"@type": "AdministrativeArea", "name": "Jackson County"}
+        ],
+        "sameAs": [
+          "https://www.facebook.com/people/Johns-Tree-Service/61594230819675/"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "John",
+          "jobTitle": "Owner / Arborist",
+          "description": "Combat Veteran"
+        },
+        "knowsAbout": [
+          "Tree Removal",
+          "Tree Trimming",
+          "Tree Pruning",
+          "Stump Grinding",
+          "Storm Damage Cleanup",
+          "Tree Health Evaluation",
+          "Emergency Tree Service",
+          "Arboriculture"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "5",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": {"@type": "Person", "name": "Homeowner, Biloxi"},
+            "reviewBody": "John and his team removed a massive oak that was threatening our house after the last storm. Professional, careful, and cleaned everything up. Highly recommend.",
+            "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
+          },
+          {
+            "@type": "Review",
+            "author": {"@type": "Person", "name": "Homeowner, Ocean Springs"},
+            "reviewBody": "Fair price, showed up on time, and did exactly what they said. The free health evaluation was a nice touch.",
+            "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
+          },
+          {
+            "@type": "Review",
+            "author": {"@type": "Person", "name": "Homeowner, Gulfport"},
+            "reviewBody": "Veteran-owned and it shows. Honest work and great communication throughout.",
+            "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Tree Care Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tree Removal",
+                "description": "Safe, complete removal of hazardous or unwanted trees of any size on the Mississippi Gulf Coast."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tree Trimming & Pruning",
+                "description": "Precision cuts that improve tree health, shape, and safety."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Storm Damage Cleanup",
+                "description": "Rapid response after storms — debris removal and emergency tree work."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Free Tree Health Evaluation",
+                "description": "On-site assessment of tree health, risk, and recommended care at no charge."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Stump Grinding",
+                "description": "Professional stump grinding and removal after tree work."
+              }
+            }
+          ]
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+12282133019",
+          "contactType": "customer service",
+          "areaServed": "US-MS",
+          "availableLanguage": "English"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://johnsbmbtreeservice.com/#website",
+        "url": "https://johnsbmbtreeservice.com/",
+        "name": "John's B.M.B Tree Service",
+        "description": "Combat veteran-owned tree removal, trimming, stump grinding & storm cleanup on the Mississippi Gulf Coast.",
+        "publisher": {"@id": "https://johnsbmbtreeservice.com/#business"},
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://johnsbmbtreeservice.com/#webpage",
+        "url": "https://johnsbmbtreeservice.com/",
+        "name": "Tree Removal & Trimming Biloxi | Gulfport Arborist – John’s B.M.B Tree Service",
+        "isPartOf": {"@id": "https://johnsbmbtreeservice.com/#website"},
+        "about": {"@id": "https://johnsbmbtreeservice.com/#business"},
+        "description": "Combat veteran-owned tree service on the MS Gulf Coast. Expert tree removal, trimming, stump grinding & storm cleanup in Biloxi, Gulfport, Ocean Springs & surrounding areas.",
+        "inLanguage": "en-US"
+      }
     ]
   }
   </script>
