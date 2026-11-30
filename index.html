@@ -746,6 +746,72 @@
       margin-left: 3px;
     }
 
+
+    .album-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.1rem 1rem 1.25rem;
+      box-shadow: var(--shadow);
+      margin: 1.5rem 0;
+    }
+    .album-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .album-controls {
+      display: flex;
+      gap: 0.45rem;
+    }
+    .album-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #d4dcc8;
+      background: var(--cream);
+      color: var(--green-dark);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .album-btn:hover {
+      background: var(--green);
+      color: #fff;
+    }
+    .photo-album {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.5rem;
+    }
+    .photo-album::-webkit-scrollbar { height: 7px; }
+    .photo-album::-webkit-scrollbar-track { background: #e8ede3; border-radius: 999px; }
+    .photo-album::-webkit-scrollbar-thumb { background: var(--green); border-radius: 999px; }
+    .album-item {
+      flex: 0 0 82%;
+      max-width: 340px;
+      scroll-snap-align: center;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 3 / 4;
+    }
+    .album-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
   </style>
 </head>
 <body>
@@ -765,31 +831,40 @@
 
   <main class="container">
 
-    <div class="slider-wrapper">
-      <div class="slider-container" id="image-slider" aria-label="Photo gallery of tree work">
-        <img src="TreePics1.webp" class="slide active" alt="Professional tree removal on the Mississippi Gulf Coast" width="600" height="1231" loading="eager" fetchpriority="high" decoding="async">
-        <img src="TreePics2.webp" class="slide" alt="Tree trimming and pruning in Biloxi, MS" width="600" height="1219" loading="lazy" decoding="async">
-        <img src="TreePics3.webp" class="slide" alt="Storm damage tree cleanup on the Gulf Coast" width="600" height="1219" loading="lazy" decoding="async">
-        <img src="TreePics4.webp" class="slide" alt="Tree service crew at work in Biloxi and Gulfport" width="600" height="1132" loading="lazy" decoding="async">
-        <img src="TreePics5.webp" class="slide" alt="Hazardous tree removal near residential property" width="600" height="800" loading="lazy" decoding="async">
-        <img src="TreePics6.webp" class="slide" alt="Precision limb rigging and tree cutting" width="600" height="1333" loading="lazy" decoding="async">
-        <img src="TreePics7.webp" class="slide" alt="Residential tree care on the Mississippi Gulf Coast" width="600" height="1333" loading="lazy" decoding="async">
-        <img src="TreePics8.webp" class="slide" alt="Oak and pine tree pruning service" width="600" height="800" loading="lazy" decoding="async">
-        <img src="TreePics9.webp" class="slide" alt="Safe sectional tree takedown" width="600" height="748" loading="lazy" decoding="async">
-        <img src="TreePics10.webp" class="slide" alt="Tree removal and yard cleanup" width="600" height="702" loading="lazy" decoding="async">
-        <img src="TreePics11.webp" class="slide" alt="Emergency storm-damaged tree removal" width="600" height="800" loading="lazy" decoding="async">
-        <img src="TreePics12.webp" class="slide" alt="Bucket and climbing tree service" width="600" height="590" loading="lazy" decoding="async">
-        <img src="TreePics13.webp" class="slide" alt="Dead and leaning tree removal in Biloxi, MS" width="600" height="591" loading="lazy" decoding="async">
-        <img src="TreePics14.webp" class="slide" alt="Canopy thinning and crown pruning" width="600" height="1053" loading="lazy" decoding="async">
-        <img src="TreePics15.webp" class="slide" alt="Complete tree removal and debris haul-away" width="600" height="569" loading="lazy" decoding="async">
-        <img src="TreePics16.webp" class="slide" alt="Veteran-owned tree service on the Gulf Coast" width="600" height="585" loading="lazy" decoding="async">
-        <img src="TreePics17.webp" class="slide" alt="Backyard tree removal near home and fence" width="600" height="726" loading="lazy" decoding="async">
-        <img src="TreePics18.webp" class="slide" alt="Heavy tree work in Gulfport and Biloxi" width="600" height="1333" loading="lazy" decoding="async">
-        <img src="TreePics19.webp" class="slide" alt="Clean finished yard after tree removal" width="600" height="820" loading="lazy" decoding="async">
-        <img src="TreePics20.webp" class="slide" alt="Mississippi Gulf Coast tree care project" width="600" height="894" loading="lazy" decoding="async">
-        <img src="TreePics21.webp" class="slide" alt="Completed tree removal and cleanup" width="600" height="1333" loading="lazy" decoding="async">
+    <div class="album-card" id="photo-album-section">
+      <div class="album-header">
+        <div>
+          <h2 style="color: var(--green-dark); font-size: 1.25rem; margin: 0;">Job Photo Album</h2>
+          <p style="font-size: 0.85rem; color: #555; margin: 0.15rem 0 0;">Swipe or scroll left &amp; right through 21 Gulf Coast jobs</p>
+        </div>
+        <div class="album-controls">
+          <button type="button" class="album-btn" id="album-prev" aria-label="Scroll album left">&#8249;</button>
+          <button type="button" class="album-btn" id="album-next" aria-label="Scroll album right">&#8250;</button>
+        </div>
       </div>
-      <div class="slider-dots" id="slider-dots"></div>
+      <div class="photo-album" id="photo-album" aria-label="Swipeable photo album of tree work">
+        <div class="album-item"><img src="TreePics1.webp" alt="Professional tree removal on the Mississippi Gulf Coast" width="600" height="1231" loading="eager" fetchpriority="high" decoding="async"></div>
+        <div class="album-item"><img src="TreePics2.webp" alt="Tree trimming and pruning in Biloxi, MS" width="600" height="1219" loading="eager" decoding="async"></div>
+        <div class="album-item"><img src="TreePics3.webp" alt="Storm damage tree cleanup on the Gulf Coast" width="600" height="1219" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics4.webp" alt="Tree service crew at work in Biloxi and Gulfport" width="600" height="1132" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics5.webp" alt="Hazardous tree removal near residential property" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics6.webp" alt="Precision limb rigging and tree cutting" width="600" height="1333" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics7.webp" alt="Residential tree care on the Mississippi Gulf Coast" width="600" height="1333" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics8.webp" alt="Oak and pine tree pruning service" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics9.webp" alt="Safe sectional tree takedown" width="600" height="748" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics10.webp" alt="Tree removal and yard cleanup" width="600" height="702" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics11.webp" alt="Emergency storm-damaged tree removal" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics12.webp" alt="Bucket and climbing tree service" width="600" height="590" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics13.webp" alt="Dead and leaning tree removal in Biloxi, MS" width="600" height="591" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics14.webp" alt="Canopy thinning and crown pruning" width="600" height="1053" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics15.webp" alt="Complete tree removal and debris haul-away" width="600" height="569" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics16.webp" alt="Veteran-owned tree service on the Gulf Coast" width="600" height="585" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics17.webp" alt="Backyard tree removal near home and fence" width="600" height="726" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics18.webp" alt="Heavy tree work in Gulfport and Biloxi" width="600" height="1333" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics19.webp" alt="Clean finished yard after tree removal" width="600" height="820" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics20.webp" alt="Mississippi Gulf Coast tree care project" width="600" height="894" loading="lazy" decoding="async"></div>
+        <div class="album-item"><img src="TreePics21.webp" alt="Completed tree removal and cleanup" width="600" height="1333" loading="lazy" decoding="async"></div>
+      </div>
     </div>
 
     <div class="card">
@@ -904,6 +979,7 @@
       <div class="services-grid">
 
         <div class="service-item" style="text-align: left;">
+          <img src="blog-hurricane-prep.webp" alt="Southern live oak and coastal pines in a Mississippi Gulf Coast yard before a storm" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🌀 Hurricane Season Tree Prep</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Reduce wind load, spot weak unions, and avoid the one mistake that ruins a tree before a storm.
@@ -912,6 +988,7 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
+          <img src="blog-when-to-prune.webp" alt="Certified arborist pruning a mature southern live oak on the Mississippi Gulf Coast" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>✂️ When to Prune in Mississippi</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Month-by-month windows for oaks, pines, and ornamentals — and the oak wilt risk to avoid.
@@ -920,6 +997,7 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
+          <img src="blog-hazard-signs.webp" alt="Leaning coastal pine tree with exposed roots near a Mississippi Gulf Coast brick home" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>⚠️ 5 Signs a Tree Is a Hazard</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Leaning trunks, included bark, mushrooms at the base — what each one means.
@@ -928,6 +1006,7 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
+          <img src="blog-stump-grinding.webp" alt="Freshly ground tree stump with wood chips in a Mississippi Gulf Coast backyard" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🌳 Stump Grinding: What to Expect</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Grind depth, root decay, replanting, and why stump poison isn't a substitute.
@@ -936,6 +1015,7 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
+          <img src="blog-health-eval.webp" alt="Arborist inspecting the root flare of a southern live oak on the Mississippi Gulf Coast" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🩺 Free Health Evaluation: What We Check</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Root flare, canopy, trunk defects, lean — what your no-cost report covers.
@@ -944,6 +1024,7 @@
         </div>
 
         <div class="service-item" style="text-align: left;">
+          <img src="blog-planting.webp" alt="Young southern magnolia sapling freshly planted in a Mississippi Gulf Coast yard" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:0.65rem;display:block;">
           <h3>🌲 Choosing the Right Tree to Plant</h3>
           <p style="font-size: 0.9rem; color: #444; margin-bottom: 0.6rem;">
             Salt tolerance, wind resistance, and root behavior on the Coast.
@@ -1144,37 +1225,14 @@
   </div>
 
   <script>
-    // Slider
+    // Swipeable Photo Album arrows
     (function() {
-      const slides = document.querySelectorAll('#image-slider .slide');
-      const dotsContainer = document.getElementById('slider-dots');
-      let current = 0;
-      let interval;
-
-      slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goTo(i));
-        dotsContainer.appendChild(dot);
-      });
-      const dots = dotsContainer.querySelectorAll('button');
-
-      function goTo(index) {
-        slides[current].classList.remove('active');
-        dots[current].classList.remove('active');
-        current = index;
-        slides[current].classList.add('active');
-        dots[current].classList.add('active');
-      }
-
-      function next() { goTo((current + 1) % slides.length); }
-      function start() { interval = setInterval(next, 4500); }
-      function stop() { clearInterval(interval); }
-
-      start();
-      document.getElementById('image-slider').addEventListener('mouseenter', stop);
-      document.getElementById('image-slider').addEventListener('mouseleave', start);
+      var album = document.getElementById('photo-album');
+      var prev = document.getElementById('album-prev');
+      var next = document.getElementById('album-next');
+      if (!album || !prev || !next) return;
+      prev.addEventListener('click', function() { album.scrollBy({ left: -320, behavior: 'smooth' }); });
+      next.addEventListener('click', function() { album.scrollBy({ left: 320, behavior: 'smooth' }); });
     })();
 
     // Quote Panel
