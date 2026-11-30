@@ -393,6 +393,7 @@
     .slider-container img.active { opacity: 1; z-index: 1; }
     .slider-dots {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
       margin-top: 0.4rem;
@@ -698,6 +699,53 @@
       margin: 0;
     }
 
+
+    .yt-facade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 400px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      display: block;
+    }
+    .yt-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .yt-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 44px;
+      background: rgba(27, 67, 50, 0.92);
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .yt-facade:hover .yt-play-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: #1b4332;
+    }
+    .yt-play-btn::after {
+      content: "";
+      border-style: solid;
+      border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+
   </style>
 </head>
 <body>
@@ -719,9 +767,27 @@
 
     <div class="slider-wrapper">
       <div class="slider-container" id="image-slider" aria-label="Photo gallery of tree work">
-        <img src="TreePics1.webp" class="slide active" alt="Professional tree removal on the Mississippi Gulf Coast" width="720" height="1477" loading="eager" fetchpriority="high" decoding="async">
-        <img src="TreePics2.webp" class="slide" alt="Tree trimming and pruning" width="720" height="1463" loading="lazy" decoding="async">
-        <img src="TreePics3.webp" class="slide" alt="Storm damage cleanup" width="720" height="1463" loading="lazy" decoding="async">
+        <img src="TreePics1.webp" class="slide active" alt="Professional tree removal on the Mississippi Gulf Coast" width="600" height="1231" loading="eager" fetchpriority="high" decoding="async">
+        <img src="TreePics2.webp" class="slide" alt="Tree trimming and pruning in Biloxi, MS" width="600" height="1219" loading="lazy" decoding="async">
+        <img src="TreePics3.webp" class="slide" alt="Storm damage tree cleanup on the Gulf Coast" width="600" height="1219" loading="lazy" decoding="async">
+        <img src="TreePics4.webp" class="slide" alt="Tree service crew at work in Biloxi and Gulfport" width="600" height="1132" loading="lazy" decoding="async">
+        <img src="TreePics5.webp" class="slide" alt="Hazardous tree removal near residential property" width="600" height="800" loading="lazy" decoding="async">
+        <img src="TreePics6.webp" class="slide" alt="Precision limb rigging and tree cutting" width="600" height="1333" loading="lazy" decoding="async">
+        <img src="TreePics7.webp" class="slide" alt="Residential tree care on the Mississippi Gulf Coast" width="600" height="1333" loading="lazy" decoding="async">
+        <img src="TreePics8.webp" class="slide" alt="Oak and pine tree pruning service" width="600" height="800" loading="lazy" decoding="async">
+        <img src="TreePics9.webp" class="slide" alt="Safe sectional tree takedown" width="600" height="748" loading="lazy" decoding="async">
+        <img src="TreePics10.webp" class="slide" alt="Tree removal and yard cleanup" width="600" height="702" loading="lazy" decoding="async">
+        <img src="TreePics11.webp" class="slide" alt="Emergency storm-damaged tree removal" width="600" height="800" loading="lazy" decoding="async">
+        <img src="TreePics12.webp" class="slide" alt="Bucket and climbing tree service" width="600" height="590" loading="lazy" decoding="async">
+        <img src="TreePics13.webp" class="slide" alt="Dead and leaning tree removal in Biloxi, MS" width="600" height="591" loading="lazy" decoding="async">
+        <img src="TreePics14.webp" class="slide" alt="Canopy thinning and crown pruning" width="600" height="1053" loading="lazy" decoding="async">
+        <img src="TreePics15.webp" class="slide" alt="Complete tree removal and debris haul-away" width="600" height="569" loading="lazy" decoding="async">
+        <img src="TreePics16.webp" class="slide" alt="Veteran-owned tree service on the Gulf Coast" width="600" height="585" loading="lazy" decoding="async">
+        <img src="TreePics17.webp" class="slide" alt="Backyard tree removal near home and fence" width="600" height="726" loading="lazy" decoding="async">
+        <img src="TreePics18.webp" class="slide" alt="Heavy tree work in Gulfport and Biloxi" width="600" height="1333" loading="lazy" decoding="async">
+        <img src="TreePics19.webp" class="slide" alt="Clean finished yard after tree removal" width="600" height="820" loading="lazy" decoding="async">
+        <img src="TreePics20.webp" class="slide" alt="Mississippi Gulf Coast tree care project" width="600" height="894" loading="lazy" decoding="async">
+        <img src="TreePics21.webp" class="slide" alt="Completed tree removal and cleanup" width="600" height="1333" loading="lazy" decoding="async">
       </div>
       <div class="slider-dots" id="slider-dots"></div>
     </div>
@@ -802,28 +868,31 @@
       <p style="text-align: center; margin-bottom: 0.75rem; color: #555;">Real tree removal and rigging jobs across the Mississippi Gulf Coast</p>
       <div class="video-grid">
         <div class="video-card">
-          <div style="position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 400px; overflow: hidden; border-radius: 8px; background: #000;">
-            <iframe src="https://www.youtube-nocookie.com/embed/9NJiC_YtzJM" title="John's B.M.B Tree Service project video 1" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
+          <button type="button" class="yt-facade" data-yt="9NJiC_YtzJM" aria-label="Play video 1: Tree removal in Biloxi and Gulfport">
+            <img src="https://i.ytimg.com/vi/9NJiC_YtzJM/hqdefault.jpg" alt="John's B.M.B Tree Service project video 1" loading="lazy" width="480" height="360">
+            <span class="yt-play-btn" aria-hidden="true"></span>
+          </button>
         </div>
         <div class="video-card">
-          <div style="position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 400px; overflow: hidden; border-radius: 8px; background: #000;">
-            <iframe src="https://www.youtube-nocookie.com/embed/WfAkoEFqRjI" title="John's B.M.B Tree Service project video 2" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
+          <button type="button" class="yt-facade" data-yt="WfAkoEFqRjI" aria-label="Play video 2: Tree removal and rigging">
+            <img src="https://i.ytimg.com/vi/WfAkoEFqRjI/hqdefault.jpg" alt="John's B.M.B Tree Service project video 2" loading="lazy" width="480" height="360">
+            <span class="yt-play-btn" aria-hidden="true"></span>
+          </button>
         </div>
         <div class="video-card">
-          <div style="position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 400px; overflow: hidden; border-radius: 8px; background: #000;">
-            <iframe src="https://www.youtube-nocookie.com/embed/kNiCRcPLgr4" title="John's B.M.B Tree Service project video 3" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
+          <button type="button" class="yt-facade" data-yt="kNiCRcPLgr4" aria-label="Play video 3: Heavy tree work on the Gulf Coast">
+            <img src="https://i.ytimg.com/vi/kNiCRcPLgr4/hqdefault.jpg" alt="John's B.M.B Tree Service project video 3" loading="lazy" width="480" height="360">
+            <span class="yt-play-btn" aria-hidden="true"></span>
+          </button>
         </div>
         <div class="video-card">
-          <div style="position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 400px; overflow: hidden; border-radius: 8px; background: #000;">
-            <iframe src="https://www.youtube-nocookie.com/embed/msk-yF0p1G8" title="John's B.M.B Tree Service project video 4" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
+          <button type="button" class="yt-facade" data-yt="msk-yF0p1G8" aria-label="Play video 4: Safe tree removal and cleanup">
+            <img src="https://i.ytimg.com/vi/msk-yF0p1G8/hqdefault.jpg" alt="John's B.M.B Tree Service project video 4" loading="lazy" width="480" height="360">
+            <span class="yt-play-btn" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
     </div>
-
 
     <!-- ===== TREE CARE TIPS & BLOG ===== -->
     <div class="card" id="tips-blog">
@@ -1277,6 +1346,23 @@
       } else {
         setTimeout(run, 1200);
       }
+    });
+
+    // Lightweight Click-to-Play YouTube Facade (zero JS/cookies until clicked)
+    document.querySelectorAll('.yt-facade').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.getAttribute('data-yt');
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'position:relative;width:100%;aspect-ratio:9/16;max-height:400px;border-radius:8px;overflow:hidden;background:#000;';
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+        iframe.title = btn.getAttribute('aria-label') || 'Project video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+        wrap.appendChild(iframe);
+        btn.replaceWith(wrap);
+      });
     });
   </script>
 </body>
