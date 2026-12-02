@@ -205,8 +205,9 @@
         <input type="hidden" name="access_key" value="ae455f58-79aa-4dfb-8c69-cb560e6bf9dc">
         <input type="hidden" name="subject" value="KILN QUOTE REQUEST">
         <input type="hidden" name="from_name" value="John's BMB Tree Service - Kiln Page">
-        <input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
-        <div><label for="q-name">Your Name *</label><input type="text" id="q-name" name="name" required placeholder="Your Name"></div>
+        <input type="hidden" name="redirect" value="https://johnsbmbtreeservice.com/#anchor-thank-you">
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
+        <div><label for="q-name">Your Name *</label><input type="text" id="q-name" name="name" required placeholder="Your Name"></div><div><label for="q-email">Email *</label><input type="email" id="q-email" name="email" required placeholder="you@email.com"></div>
         <div><label for="q-phone">Phone Number *</label><input type="tel" id="q-phone" name="phone" required placeholder="Phone Number"></div>
         <div><label for="q-city">City / Neighborhood *</label><input type="text" id="q-city" name="city" required value="Kiln" placeholder="Kiln, Fenton, etc."></div>
         <div><label for="q-service">Service Needed *</label><select id="q-service" name="service" required><option value="Tree Removal" selected>Tree Removal</option><option value="Trimming">Trimming &amp; Pruning</option><option value="Storm Damage">Storm Damage Cleanup</option><option value="Health Assessment">Free Tree Health Evaluation</option><option value="Other">Other / Not Sure</option></select></div>
@@ -229,8 +230,8 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
     if ($('quote-sms')) {
       $('quote-sms').addEventListener('click', function () {
-        var name = ($('q-name').value || '').trim(), city = ($('q-city').value || 'Kiln').trim(), service = ($('q-service').value || '').trim(), msg = ($('q-msg').value || '').trim();
-        var body = 'Hi, I need a free quote in ' + city + ' for ' + service + '.' + (name ? ' Name: ' + name + '.' : '') + (msg ? ' Details: ' + msg : '');
+        var name = ($('q-name').value || '').trim(), email = ($('q-email') && $('q-email').value || '').trim(), city = ($('q-city').value || 'Kiln').trim(), service = ($('q-service').value || '').trim(), msg = ($('q-msg').value || '').trim();
+        var body = 'Hi, I need a free quote in ' + city + ' for ' + service + '.' + (name ? ' Name: ' + name + '.' : '') + (email ? ' Email: ' + email + '.' : '') + (msg ? ' Details: ' + msg : '');
         window.location.href = 'sms:2282133019?body=' + encodeURIComponent(body);
       });
     }

@@ -1326,11 +1326,15 @@
         <input type="hidden" name="subject" value="FREE QUOTE & HEALTH ASSESSMENT REQUEST">
         <input type="hidden" name="from_name" value="John's BMB Tree Service Web Lead">
         <input type="hidden" name="redirect" value="https://johnsbmbtreeservice.com/#anchor-thank-you">
-        <input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave blank">
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
 
         <div>
           <label for="q-name">Your Name *</label>
           <input type="text" id="q-name" name="name" required placeholder="Your Name">
+        </div>
+        <div>
+          <label for="q-email">Email *</label>
+          <input type="email" id="q-email" name="email" required placeholder="you@email.com">
         </div>
         <div>
           <label for="q-phone">Phone Number *</label>
@@ -1354,10 +1358,6 @@
         <div class="full">
           <label for="q-msg">Project Details / Notes</label>
           <textarea id="q-msg" name="message" rows="3" placeholder="Briefly describe your tree, location, or issue..."></textarea>
-        </div>
-        <div class="full">
-          <label for="q-photo">Optional Photo of the Tree / Job</label>
-          <input type="file" id="q-photo" name="attachment" accept="image/*">
         </div>
         <div class="full" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <button type="submit" class="btn" id="quote-submit-btn" style="flex: 1; margin: 0;">Send Email Request</button>
@@ -1430,16 +1430,17 @@
     document.getElementById('sms-btn').addEventListener('click', () => {
       const name = document.getElementById('q-name').value.trim();
       const phone = document.getElementById('q-phone').value.trim();
+      const email = document.getElementById('q-email').value.trim();
       const city = document.getElementById('q-city').value.trim();
       const service = document.getElementById('q-service').value;
       const msg = document.getElementById('q-msg').value.trim();
 
-      if (!name || !phone || !city || !service) {
-        alert('Please fill in Name, Phone, City, and Service before sending a text.');
+      if (!name || !phone || !email || !city || !service) {
+        alert('Please fill in Name, Phone, Email, City, and Service before sending a text.');
         return;
       }
 
-      const body = `Hi, I'd like a free quote.\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nService: ${service}${msg ? '\nDetails: ' + msg : ''}`;
+      const body = `Hi, I'd like a free quote.\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nCity: ${city}\nService: ${service}${msg ? '\nDetails: ' + msg : ''}`;
       window.location.href = `sms:2282133019?body=${encodeURIComponent(body)}`;
     });
 

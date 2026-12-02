@@ -380,10 +380,15 @@
         <input type="hidden" name="access_key" value="ae455f58-79aa-4dfb-8c69-cb560e6bf9dc">
         <input type="hidden" name="subject" value="STORM DAMAGE CLEANUP REQUEST">
         <input type="hidden" name="from_name" value="John's BMB Tree Service - Storm Cleanup Page">
-        <input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="redirect" value="https://johnsbmbtreeservice.com/#anchor-thank-you">
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
         <div>
           <label for="q-name">Your Name *</label>
           <input type="text" id="q-name" name="name" required placeholder="Your Name">
+        </div>
+        <div>
+          <label for="q-email">Email *</label>
+          <input type="email" id="q-email" name="email" required placeholder="you@email.com">
         </div>
         <div>
           <label for="q-phone">Phone Number *</label>
@@ -440,6 +445,7 @@
     $('quote-sms').addEventListener('click', function () {
       var body = 'Quote request: ' + $('q-service').value +
         '\nName: ' + $('q-name').value +
+        '\nEmail: ' + $('q-email').value +
         '\nCity: ' + $('q-city').value +
         '\nDetails: ' + $('q-msg').value;
       location.href = 'sms:2282133019?body=' + encodeURIComponent(body);

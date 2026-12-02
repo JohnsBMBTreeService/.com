@@ -551,10 +551,24 @@
         );
 
         try {
-          await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
+          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
+          const data = await res.json();
+          if (!data || !data.success) {
+            throw new Error((data && data.message) || 'Submission failed');
+          }
           if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'AI_Chatbot' });
         } catch (err) {
-          console.warn('Webhook fallback active');
+          btn.disabled = false;
+          btn.textContent = 'Unlock My Estimate & Checklist ➔';
+          let errEl = gate.querySelector('.bmb-form-error');
+          if (!errEl) {
+            errEl = document.createElement('p');
+            errEl.className = 'bmb-form-error';
+            errEl.style.cssText = 'margin:0.6rem 0 0;font-size:0.9rem;font-weight:600;color:#b02a37;text-align:center;';
+            gate.appendChild(errEl);
+          }
+          errEl.textContent = 'Something went wrong sending the form. Please call or text (228) 213-3019 directly.';
+          return;
         }
 
         gate.remove();
