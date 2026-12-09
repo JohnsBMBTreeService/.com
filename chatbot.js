@@ -290,10 +290,20 @@
   const textForm = document.getElementById('bmb-text-form');
   const textInput = document.getElementById('bmb-text-input');
 
+  function esc(s) {
+    const d = document.createElement('div');
+    d.appendChild(document.createTextNode(String(s)));
+    return d.innerHTML;
+  }
+
   function addMessage(html, sender = 'bot') {
     const div = document.createElement('div');
     div.className = `bmb-msg ${sender}`;
-    div.innerHTML = html;
+    if (sender === 'user') {
+      div.textContent = html;
+    } else {
+      div.innerHTML = html;
+    }
     msgBox.appendChild(div);
     msgBox.scrollTop = msgBox.scrollHeight;
     return div;
@@ -470,7 +480,7 @@
         });
       }
     } else if (state.step === 1) {
-      addMessage(`Got it (${state.answers.city}). What **primary service** do you need?`);
+      addMessage(`Got it (${esc(state.answers.city)}). What **primary service** do you need?`);
       addOptions(['Tree Removal', 'Tree Trimming / Pruning', 'Storm / Emergency Cleanup', 'Stump Grinding', 'Free Health Evaluation'], (val) => {
         state.answers.service = val;
         state.step = 2;
@@ -580,10 +590,10 @@
         );
 
         const resMsg = addMessage(
-          `🎉 **Unlocked for ${state.answers.name}!**<br>` +
+          `🎉 **Unlocked for ${esc(state.answers.name)}!**<br>` +
           `<div class="bmb-report-box">` +
-          `<strong>📍 Area:</strong> ${report.city}<br>` +
-          `<strong>🌲 Service:</strong> ${report.service} (${report.treeSize})<br>` +
+          `<strong>📍 Area:</strong> ${esc(report.city)}<br>` +
+          `<strong>🌲 Service:</strong> ${esc(report.service)} (${esc(report.treeSize)})<br>` +
           `<strong>⚠️ Risk Score:</strong> ${report.riskScore} — ${report.riskLevel}<br>` +
           `<strong>💵 Typical MS Coast Range:</strong> ${report.range}<br><br>` +
           `<strong>Arborist Note:</strong> ${report.advice}<br>` +
