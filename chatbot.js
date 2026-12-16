@@ -1,7 +1,7 @@
 (function () {
   if (document.getElementById('bmb-chat-launcher')) return;
 
-  const WEB3FORMS_KEY = 'ae455f58-79aa-4dfb-8c69-cb560e6bf9dc';
+  // Formspree endpoint: defined once in formspree.js (loaded before this script).
   const PHONE_RAW = '2282133019';
   const PHONE_DISPLAY = '(228) 213-3019';
 
@@ -541,9 +541,7 @@
         state.answers.email = document.getElementById('bmb-lead-email').value.trim();
 
         const formData = new FormData();
-        formData.append('access_key', WEB3FORMS_KEY);
-        formData.append('subject', `AI CHATBOT LEAD: ${state.answers.service} in ${state.answers.city}`);
-        formData.append('from_name', "John's BMB AI Estimator");
+        formData.append('_subject', `AI CHATBOT LEAD: ${state.answers.service} in ${state.answers.city}`);
         formData.append('name', state.answers.name);
         formData.append('phone', state.answers.phone);
         formData.append('email', state.answers.email);
@@ -561,10 +559,9 @@
         );
 
         try {
-          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
-          const data = await res.json();
-          if (!data || !data.success) {
-            throw new Error((data && data.message) || 'Submission failed');
+          const res = await fetch(window.BMB_FORMSPREE_ENDPOINT, { method: 'POST', body: formData, headers: { Accept: 'application/json' } });
+          if (!res.ok) {
+            throw new Error('Submission failed: HTTP ' + res.status);
           }
           if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'AI_Chatbot' });
         } catch (err) {
