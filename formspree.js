@@ -1,14 +1,14 @@
 /* Formspree for johnsbmbtreeservice.com: the quote forms (#quote-form) and the chat lead form.
    window.BMB_FORMSPREE_ENDPOINT is the ONE place that holds the endpoint.
-   !!! PLACEHOLDER !!! Replace REPLACE_WITH_FORMSPREE_FORM_ID with the ID of a Formspree form whose
-   recipient is johnsbmbtreeservice@gmail.com (verified). Until then, submissions cannot be delivered.
+   Endpoint xgayvbgg is the live thetreeservicellc.com quote-form ID (Formspree form TSLLCNoge,
+   delivered to nogelads@gmail.com). Quote forms carry hidden site=johnsbmbtreeservice.com.
    Quote forms: sent with fetch + Accept: application/json. Success (response ok) shows the
    #anchor-thank-you card, as before. On a network error, 5xx or 429, falls back to a native
    form.submit() so the lead is not lost. On any other 4xx (e.g. 422 validation), shows the inline
    error and does not resubmit. Runs in the capture phase, so the older per-page submit handlers
    do not also send. */
 (function () {
-  var ENDPOINT = 'https://formspree.io/f/REPLACE_WITH_FORMSPREE_FORM_ID'; // PLACEHOLDER
+  var ENDPOINT = 'https://formspree.io/f/xgayvbgg';
   window.BMB_FORMSPREE_ENDPOINT = ENDPOINT;
 
   var MSG_FALLBACK = 'Sending your request the standard way. If nothing happens, please call or text (228) 213-3019.';
